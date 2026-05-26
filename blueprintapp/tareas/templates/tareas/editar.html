@@ -1,35 +1,37 @@
 {% extends 'base.html' %}
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-6">
-        <div class="card shadow mt-4 border-0">
-            <div class="card-header bg-warning">
-                <h4 class="mb-0">Editar Tarea</h4>
-            </div>
-            <div class="card-body bg-light">
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <div class="bg-warning text-dark rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <i class="fa-solid fa-pen-to-square fs-3"></i>
+                    </div>
+                    <h3 class="fw-bold">Editar Tarea</h3>
+                    <p class="text-muted">Modifica los detalles o el responsable</p>
+                </div>
                 <form action="{{ url_for('bp_tarea.edit', id=tarea.id) }}" method="POST">
                     <div class="mb-3">
-                        <label class="form-label fw-bold">Descripción:</label>
-                        <input type="text" class="form-control" name="descripcion" value="{{ tarea.descripcion }}" required>
+                        <label class="form-label fw-semibold text-secondary small">DESCRIPCIÓN DE LA TAREA</label>
+                        <input type="text" class="form-control form-control-lg bg-light border-0" name="descripcion" value="{{ tarea.descripcion }}" required>
                     </div>
-                    <div class="mb-3">
-                        <label class="form-label fw-bold">Responsable:</label>
-                        <select class="form-select" name="miembro_id">
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold text-secondary small">RESPONSABLE ASIGNADO</label>
+                        <select class="form-select form-select-lg bg-light border-0" name="miembro_id">
                             <option value="">-- Sin asignar --</option>
                             {% for m in miembros %}
-                                <option value="{{ m.id }}" {% if tarea.miembro_id == m.id %}selected{% endif %}>
-                                    {{ m.nombre }}
-                                </option>
+                                <option value="{{ m.id }}" {% if tarea.miembro_id == m.id %}selected{% endif %}>{{ m.nombre }}</option>
                             {% endfor %}
                         </select>
                     </div>
-                    <div class="mb-3 form-check">
-                        <input type="checkbox" class="form-check-input" name="completado" id="completado" {% if tarea.completado %}checked{% endif %}>
-                        <label class="form-check-label" for="completado">Completado</label>
+                    <div class="form-check form-switch mb-5">
+                        <input class="form-check-input" type="checkbox" role="switch" name="completado" id="completado" {% if tarea.completado %}checked{% endif %}>
+                        <label class="form-check-label fw-medium ms-2" for="completado">¿Tarea completada?</label>
                     </div>
-                    <div class="d-grid gap-2 mt-4">
-                        <button type="submit" class="btn btn-warning">Actualizar Tarea</button>
-                        <a href="{{ url_for('bp_tarea.index') }}" class="btn btn-outline-secondary">Cancelar</a>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-warning btn-lg rounded-pill fw-bold text-dark">Actualizar Cambios</button>
+                        <a href="{{ url_for('bp_tarea.index') }}" class="btn btn-link text-secondary text-decoration-none">Volver</a>
                     </div>
                 </form>
             </div>

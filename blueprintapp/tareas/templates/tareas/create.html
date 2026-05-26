@@ -1,33 +1,41 @@
 {% extends 'base.html' %}
 {% block content %}
 <div class="row justify-content-center">
-    <div class="col-md-6">
-        <div class="card shadow mt-4 border-0">
-            <div class="card-header bg-primary text-white">
-                <h4 class="mb-0">Crear Nueva Tarea</h4>
-            </div>
-            <div class="card-body bg-light">
-                <form action="{{ url_for('bp_tarea.create') }}" method="POST">
-                    <div class="mb-3">
-                        <label class="form-label fw-bold">Descripción de la Tarea:</label>
-                        <input type="text" class="form-control" name="descripcion" placeholder="Ej: Diseñar la interfaz" required>
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm border-0 rounded-4 mt-4">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <i class="fa-solid fa-file-signature fs-3"></i>
                     </div>
-                    <div class="mb-3">
-                        <label class="form-label fw-bold">Asignar a un Miembro:</label>
-                        <select class="form-select" name="miembro_id">
+                    <h3 class="fw-bold">Nueva Tarea</h3>
+                    <p class="text-muted">Completa los datos para asignar una actividad</p>
+                </div>
+
+                <form action="{{ url_for('bp_tarea.create') }}" method="POST">
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold text-secondary small">DESCRIPCIÓN DE LA TAREA</label>
+                        <input type="text" class="form-control form-control-lg bg-light border-0" name="descripcion" placeholder="Ej: Configurar servidor" required>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold text-secondary small">ASIGNAR A UN MIEMBRO</label>
+                        <select class="form-select form-select-lg bg-light border-0" name="miembro_id">
                             <option value="">-- Seleccionar Miembro (Opcional) --</option>
                             {% for m in miembros %}
                                 <option value="{{ m.id }}">{{ m.nombre }}</option>
                             {% endfor %}
                         </select>
                     </div>
-                    <div class="mb-3 form-check">
-                        <input type="checkbox" class="form-check-input" name="completado" id="completado">
-                        <label class="form-check-label text-muted" for="completado">¿Marcar como completada?</label>
+
+                    <div class="form-check form-switch mb-5">
+                        <input class="form-check-input" type="checkbox" role="switch" name="completado" id="completado">
+                        <label class="form-check-label fw-medium ms-2" for="completado">¿Marcar como completada?</label>
                     </div>
-                    <div class="d-grid gap-2 mt-4">
-                        <button type="submit" class="btn btn-success">Guardar Tarea</button>
-                        <a href="{{ url_for('bp_tarea.index') }}" class="btn btn-outline-secondary">Cancelar</a>
+
+                    <div class="d-grid gap-3">
+                        <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-bold">Guardar Tarea</button>
+                        <a href="{{ url_for('bp_tarea.index') }}" class="btn btn-light btn-lg rounded-pill fw-medium text-secondary">Cancelar</a>
                     </div>
                 </form>
             </div>
