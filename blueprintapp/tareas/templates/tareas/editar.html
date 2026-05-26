@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow mt-4 border-0">
+            <div class="card-header bg-warning">
+                <h4 class="mb-0">Editar Tarea</h4>
+            </div>
+            <div class="card-body bg-light">
+                <form action="{{ url_for('bp_tarea.edit', id=tarea.id) }}" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Descripción:</label>
+                        <input type="text" class="form-control" name="descripcion" value="{{ tarea.descripcion }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Responsable:</label>
+                        <select class="form-select" name="miembro_id">
+                            <option value="">-- Sin asignar --</option>
+                            {% for m in miembros %}
+                                <option value="{{ m.id }}" {% if tarea.miembro_id == m.id %}selected{% endif %}>
+                                    {{ m.nombre }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" name="completado" id="completado" {% if tarea.completado %}checked{% endif %}>
+                        <label class="form-check-label" for="completado">Completado</label>
+                    </div>
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-warning">Actualizar Tarea</button>
+                        <a href="{{ url_for('bp_tarea.index') }}" class="btn btn-outline-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

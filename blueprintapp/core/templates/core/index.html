@@ -1,9 +1,16 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<h1>Home Page</h1>
-<ul>
-    <li><a href="{{ url_for('bp_miembro.index') }}">Miembros</a></li>
-    <li><a href="{{ url_for('bp_tarea.index') }}">Tareas</a></li>
-</ul>
-{% endblock%}
+<div class="p-5 mb-4 bg-light rounded-3 shadow-sm mt-4 border">
+    <div class="container-fluid py-5 text-center">
+        <h1 class="display-5 fw-bold text-dark mb-3">Gestor de Proyectos</h1>
+        <p class="col-md-8 mx-auto fs-5 text-muted">
+            Bienvenido al sistema. Administra fácilmente los miembros de tu equipo de trabajo y asigna tareas de manera eficiente utilizando Flask, SQLAlchemy y Blueprints.
+        </p>
+        <div class="d-flex justify-content-center gap-3 mt-5">
+            <a href="{{ url_for('bp_miembro.index') }}" class="btn btn-primary btn-lg px-4 shadow-sm">Gestionar Miembros</a>
+            <a href="{{ url_for('bp_tarea.index') }}" class="btn btn-outline-primary btn-lg px-4 bg-white shadow-sm">Gestionar Tareas</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

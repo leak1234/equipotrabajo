@@ -1,11 +1,37 @@
 {% extends 'base.html' %}
-
-{% block content%}
-<h1>Crear Tarea</h1>
-<form action="{{ url_for('bp_tarea.create') }}" method="POST">
-    <label for="">Descripcion:</label>
-    <input type="text" name="descripcion" placeholder="Descripcion" required="required">
-    <input type="checkbox" name="completado"> Completado
-    <input type="submit" value="Enviar">
-</form>
-{% endblock%}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow mt-4 border-0">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Crear Nueva Tarea</h4>
+            </div>
+            <div class="card-body bg-light">
+                <form action="{{ url_for('bp_tarea.create') }}" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Descripción de la Tarea:</label>
+                        <input type="text" class="form-control" name="descripcion" placeholder="Ej: Diseñar la interfaz" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Asignar a un Miembro:</label>
+                        <select class="form-select" name="miembro_id">
+                            <option value="">-- Seleccionar Miembro (Opcional) --</option>
+                            {% for m in miembros %}
+                                <option value="{{ m.id }}">{{ m.nombre }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" name="completado" id="completado">
+                        <label class="form-check-label text-muted" for="completado">¿Marcar como completada?</label>
+                    </div>
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-success">Guardar Tarea</button>
+                        <a href="{{ url_for('bp_tarea.index') }}" class="btn btn-outline-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

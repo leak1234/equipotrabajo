@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Editar Miembro</h2>
+<form action="{{ url_for('bp_miembro.edit', id=miembro.id) }}" method="POST" class="mt-3" style="max-width: 500px;">
+    <div class="mb-3">
+        <label class="form-label">Nombre:</label>
+        <input type="text" class="form-control" name="nombre" value="{{ miembro.nombre }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Correo:</label>
+        <input type="email" class="form-control" name="email" value="{{ miembro.email }}" required>
+    </div>
+    <button type="submit" class="btn btn-warning">Actualizar</button>
+    <a href="{{ url_for('bp_miembro.index') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

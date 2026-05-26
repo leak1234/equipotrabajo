@@ -1,15 +1,30 @@
 {% extends "base.html" %}
-
-{% block content%}
-<h1>Listado de miembros</h1>
-<a href="{{ url_for('bp_miembro.create') }}">Nuevo miembro </a>
-
-<ul>
-    {% for item in miembros %}
-    <li>Nombre: {{ item.nombre}} Email: {{ item.email }}</li>
-    {% else %}
-    <li>No hay miembros</li>
-    {% endfor %}
-</ul>
-
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Listado de Miembros</h2>
+    <a href="{{ url_for('bp_miembro.create') }}" class="btn btn-primary">Nuevo Miembro</a>
+</div>
+<table class="table table-striped table-hover border">
+    <thead class="table-dark">
+        <tr>
+            <th>Nombre</th>
+            <th>Email</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in miembros %}
+        <tr>
+            <td>{{ item.nombre }}</td>
+            <td>{{ item.email }}</td>
+            <td>
+                <a href="{{ url_for('bp_miembro.edit', id=item.id) }}" class="btn btn-warning btn-sm">Editar</a>
+                <a href="{{ url_for('bp_miembro.delete', id=item.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('¿Eliminar miembro?');">Eliminar</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3" class="text-center">No hay miembros</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
 {% endblock %}
