@@ -1,28 +1,32 @@
 {% extends 'base.html' %}
 {% block content %}
-<div class="row justify-content-center mt-5">
-    <div class="col-md-5">
-        <div class="card shadow-sm border-0 rounded-4">
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm border-0 rounded-4 mt-4">
             <div class="card-body p-5">
                 <div class="text-center mb-4">
                     <div class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
                         <i class="fa-solid fa-user-plus fs-3"></i>
                     </div>
                     <h3 class="fw-bold">Nuevo Miembro</h3>
-                    <p class="text-muted">Registra a un nuevo integrante del equipo</p>
+                    <p class="text-muted">Registra a un nuevo integrante y su cuenta de acceso</p>
                 </div>
                 <form action="{{ url_for('bp_miembro.create') }}" method="POST">
                     <div class="mb-3">
                         <label class="form-label fw-semibold text-secondary small">NOMBRE COMPLETO</label>
-                        <input type="text" class="form-control form-control-lg bg-light border-0" name="nombre" placeholder="Nombre del desarrollador" required>
+                        <input type="text" class="form-control bg-light border-0" name="nombre" placeholder="Nombre del desarrollador" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold text-secondary small">CORREO ELECTRÓNICO</label>
+                        <input type="email" class="form-control bg-light border-0" name="email" placeholder="email@dominio.com" required>
                     </div>
                     <div class="mb-4">
-                        <label class="form-label fw-semibold text-secondary small">CORREO ELECTRÓNICO</label>
-                        <input type="email" class="form-control form-control-lg bg-light border-0" name="email" placeholder="email@dominio.com" required>
+                        <label class="form-label fw-semibold text-secondary small">CONTRASEÑA DE ACCESO</label>
+                        <input type="password" class="form-control bg-light border-0" name="password" placeholder="Asigna una contraseña" required>
                     </div>
                     <div class="d-grid gap-2">
-                        <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-bold">Registrar Miembro</button>
-                        <a href="{{ url_for('bp_miembro.index') }}" class="btn btn-link text-secondary text-decoration-none">Volver al listado</a>
+                        <button type="submit" class="btn btn-success btn-lg rounded-pill fw-bold fs-6">Registrar e Iniciar Cuenta</button>
+                        <a href="{{ url_for('bp_miembro.index') }}" class="btn btn-light btn-lg rounded-pill fw-medium text-secondary fs-6">Cancelar</a>
                     </div>
                 </form>
             </div>
